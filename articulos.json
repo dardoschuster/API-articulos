@@ -1,0 +1,20 @@
+[
+  { "codigo": "A001", "descripcion": "Articulo 1", "precio": 10.5 },
+  { "codigo": "A002", "descripcion": "Articulo 2", "precio": 20.0 },
+  { "codigo": "A003", "descripcion": "Articulo 3", "precio": 15.0 },
+  { "codigo": "A004", "descripcion": "Articulo 4", "precio": 10.5 },
+  { "codigo": "A005", "descripcion": "Articulo 5", "precio": 20.0 },
+  { "codigo": "A006", "descripcion": "Articulo 6", "precio": 15.0 },
+  { "codigo": "A007", "descripcion": "Articulo 7", "precio": 10.5 },
+  { "codigo": "A008", "descripcion": "Articulo 8", "precio": 20.0 },
+  { "codigo": "A009", "descripcion": "Articulo 9", "precio": 15.0 },
+  { "codigo": "A010", "descripcion": "Articulo 10", "precio": 10.5 },
+  { "codigo": "A011", "descripcion": "Articulo 11", "precio": 20.0 },
+  { "codigo": "A012", "descripcion": "Articulo 12", "precio": 15.0 },
+  { "codigo": "A013", "descripcion": "Articulo 13", "precio": 10.5 },
+  { "codigo": "A014", "descripcion": "Articulo 14", "precio": 20.0 },
+  { "codigo": "A015", "descripcion": "Articulo 15", "precio": 15.0 },
+  { "codigo": "A016", "descripcion": "Articulo 16", "precio": 10.5 },
+  { "codigo": "A017", "descripcion": "Articulo 17", "precio": 20.0 },
+  { "codigo": "A018", "descripcion": "Articulo 18", "precio": 15.0 }
+]

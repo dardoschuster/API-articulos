@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Artículos de Lana Hechos a Mano</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-yellow-50 min-h-screen font-sans">
+  <div class="max-w-4xl mx-auto py-8">
+    <header class="mb-8 text-center">
+      <h1 class="text-4xl font-bold text-amber-800 mb-2">Lanas Artesanas</h1>
+      <p class="text-lg text-amber-700">Productos hechos a mano con calidad artesanal</p>
+    </header>
+
+    <div id="articulos" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8"></div>
+
+    <div class="flex justify-center gap-2">
+      <button id="prevBtn"
+        class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded disabled:opacity-50">Anterior</button>
+      <span id="pageInfo" class="text-amber-900 font-semibold px-4"></span>
+      <button id="nextBtn"
+        class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded disabled:opacity-50">Siguiente</button>
+    </div>
+  </div>
+
+  <script>
+    // var apiUrl = 'http://localhost/API%20articulos/api_articulos.php';
+    // apiUrl + '?page=' + currentPage + '&per_page=' + perPage
+    let proxy = "https://api.allorigins.win/raw?url=";
+    let apiUrl = 'https://dardoschuster.wuaze.com/?i=1';
+    var perPage = 6;
+    var currentPage = 1;
+    var totalPages = 1;
+
+    function cargarArticulos() {
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      console.log(apiUrl + '&page=' + currentPage + '&per_page=' + perPage);
+      fetch(apiUrl + '&page=' + currentPage + '&per_page=' + perPage, {
+        method: 'GET',
+        headers: {
+          // User-Agent no puede ser modificado en navegadores modernos, pero puedes incluir otros:
+          'Accept': 'application/json,text/plain,*/*',
+          'X-Requested-With': 'XMLHttpRequest' // A veces ayuda a indicar petición AJAX
+        },
+        credentials: 'include' // Para enviar cookies si son necesarias
+      })
+        // .then(function (response) {
+        //   if (!response.ok) {
+        //     return response.text().then(text => { throw new Error(text || response.statusText); });
+        //   }
+        //   return response.json();
+        // })
+        .then((datos) => datos.text())
+        .then(function (data) {
+          console.log(data);
+          mostrarArticulos(data.items);
+          totalPages = data.total_pages;
+          document.getElementById('pageInfo').textContent = 'Página ' + currentPage + ' de ' + totalPages;
+          document.getElementById('prevBtn').disabled = currentPage <= 1;
+          document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+        })
+        .catch(function (error) {
+          console.log(error);
+          document.getElementById('articulos').innerHTML =
+            '<div class="col-span-3 text-red-500 text-center">Error al cargar los artículos: ' + error.message + '</div>';
+        });
+    }
+
+
+    function mostrarArticulos(articulos) {
+      var contenedor = document.getElementById('articulos');
+      contenedor.innerHTML = ''; // limpiar antes
+
+      articulos.forEach(function (art) {
+        // Crear contenedor div
+        var card = document.createElement('div');
+        card.className = 'bg-white rounded-lg shadow p-4 flex flex-col items-center';
+
+        // Crear imagen
+        var img = document.createElement('img');
+        img.src = 'imagenes/' + art.codigo + '.jpg'; // Ruta desde carpeta imagenes
+        img.alt = 'Imagen de ' + art.descripcion;
+        img.className = 'mb-3 rounded shadow';
+        img.width = 120;
+        img.height = 120;
+
+        // Crear título
+        var titulo = document.createElement('h2');
+        titulo.className = 'text-xl font-bold text-amber-800';
+        titulo.textContent = art.descripcion;
+
+        // Crear código
+        var codigo = document.createElement('span');
+        codigo.className = 'block text-amber-700 mb-2';
+        codigo.textContent = 'Código: ' + art.codigo;
+
+        // Crear precio
+        var precio = document.createElement('div');
+        precio.className = 'text-lg font-semibold text-green-700 mb-3';
+        precio.textContent = '€' + art.precio;
+
+        // Crear botón comprar
+        var boton = document.createElement('button');
+        boton.className = 'bg-amber-400 text-white font-bold px-5 py-2 rounded hover:bg-amber-500 transition';
+        boton.textContent = 'Comprar';
+
+        // Añadir elementos hijos a la tarjeta
+        card.appendChild(img);
+        card.appendChild(titulo);
+        card.appendChild(codigo);
+        card.appendChild(precio);
+        card.appendChild(boton);
+
+        // Añadir tarjeta al contenedor principal
+        contenedor.appendChild(card);
+      });
+    }
+
+
+    document.getElementById('prevBtn').onclick = function () {
+      if (currentPage > 1) { currentPage--; cargarArticulos(); }
+    };
+    document.getElementById('nextBtn').onclick = function () {
+      if (currentPage < totalPages) { currentPage++; cargarArticulos(); }
+    };
+
+    cargarArticulos();
+  </script>
+</body>
+
+</html>
